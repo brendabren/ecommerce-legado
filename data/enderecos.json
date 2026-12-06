@@ -1,0 +1,4 @@
+[
+  { "cep": "85900000", "logradouro": "Rua Exemplo", "bairro": "Centro", "cidade": "Toledo", "uf": "PR" },
+  { "cep": "85851000", "logradouro": "Avenida Exemplo", "bairro": "Centro", "cidade": "Foz do Iguaçu", "uf": "PR" }
+]

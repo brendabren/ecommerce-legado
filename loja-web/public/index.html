@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Loja Web</title>
+  <style>
+    body { font-family: Arial, sans-serif; max-width: 800px; margin: 30px auto; padding: 0 15px; }
+    h2 { margin-top: 30px; border-bottom: 1px solid #ccc; padding-bottom: 5px; }
+    table { width: 100%; border-collapse: collapse; }
+    th, td { text-align: left; padding: 8px; border-bottom: 1px solid #eee; }
+    input { padding: 6px; margin: 4px 0; width: 100%; box-sizing: border-box; }
+    input.qtd { width: 70px; }
+    .linha { display: flex; gap: 10px; }
+    .linha > div { flex: 1; }
+    button { padding: 10px 16px; cursor: pointer; margin-top: 8px; }
+    #resultado { margin-top: 20px; padding: 12px; background: #f3f3f3; }
+  </style>
+</head>
+<body>
+  <h1>Loja Web</h1>
+
+  <h2>1. Catálogo</h2>
+  <table>
+    <thead>
+      <tr><th>Produto</th><th>Preço</th><th>Estoque</th><th>Quantidade</th></tr>
+    </thead>
+    <tbody id="catalogo"></tbody>
+  </table>
+  <p><strong>Total dos itens: R$ <span id="total">0.00</span></strong></p>
+
+  <h2>2. Dados do cliente e entrega</h2>
+  <label>E-mail</label>
+  <input type="email" id="email" placeholder="cliente@email.com">
+  <div class="linha">
+    <div>
+      <label>CEP</label>
+      <input type="text" id="cep" placeholder="85900000">
+    </div>
+    <div>
+      <button type="button" id="buscarCep">Buscar CEP</button>
+    </div>
+  </div>
+  <label>Logradouro</label>
+  <input type="text" id="logradouro">
+  <div class="linha">
+    <div><label>Bairro</label><input type="text" id="bairro"></div>
+    <div><label>Cidade</label><input type="text" id="cidade"></div>
+    <div><label>UF</label><input type="text" id="uf"></div>
+  </div>
+
+  <h2>3. Pagamento</h2>
+  <label>Nome no cartão</label>
+  <input type="text" id="nomeCartao">
+  <label>Número do cartão</label>
+  <input type="text" id="numeroCartao" placeholder="0000 0000 0000 0000">
+  <label>Valor do pagamento (deixe vazio para usar o total; valor negativo simula erro)</label>
+  <input type="number" id="valorPagamento" step="0.01">
+
+  <h2>4. Confirmação</h2>
+  <button type="button" id="confirmar">Confirmar compra</button>
+  <div id="resultado" hidden></div>
+
+  <script>
+    let produtos = [];
+
+    function lerItens() {
+      const itens = [];
+      document.querySelectorAll('input.qtd').forEach(input => {
+        const quantidade = Number(input.value);
+        if (quantidade > 0) itens.push({ id: Number(input.dataset.id), quantidade });
+      });
+      return itens;
+    }
+
+    function atualizarTotal() {
+      const total = lerItens().reduce((soma, item) => {
+        const produto = produtos.find(p => p.id === item.id);
+        return soma + produto.preco * item.quantidade;
+      }, 0);
+      document.getElementById('total').textContent = total.toFixed(2);
+    }
+
+    async function carregarCatalogo() {
+      const resposta = await fetch('/api/produtos');
+      produtos = await resposta.json();
+      const corpo = document.getElementById('catalogo');
+      corpo.innerHTML = '';
+      produtos.forEach(p => {
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td>${p.nome}</td>
+          <td>R$ ${p.preco.toFixed(2)}</td>
+          <td>${p.estoque}</td>
+          <td><input class="qtd" type="number" min="0" max="${p.estoque}" value="0" data-id="${p.id}"></td>`;
+        corpo.appendChild(tr);
+      });
+      document.querySelectorAll('input.qtd').forEach(i => i.addEventListener('input', atualizarTotal));
+    }
+
+    document.getElementById('buscarCep').addEventListener('click', async () => {
+      const cep = document.getElementById('cep').value;
+      const resposta = await fetch(`/api/cep/${cep}`);
+      if (!resposta.ok) {
+        alert('CEP não encontrado');
+        return;
+      }
+      const e = await resposta.json();
+      document.getElementById('logradouro').value = e.logradouro;
+      document.getElementById('bairro').value = e.bairro;
+      document.getElementById('cidade').value = e.cidade;
+      document.getElementById('uf').value = e.uf;
+    });
+
+    async function acompanharStatus(compraId) {
+      const resultado = document.getElementById('resultado');
+      const intervalo = setInterval(async () => {
+        const resposta = await fetch(`/api/compras/${compraId}`);
+        const dados = await resposta.json();
+        resultado.textContent = `Compra ${compraId} - Status: ${dados.status}`;
+        if (dados.status !== 'EM_PROCESSAMENTO') {
+          clearInterval(intervalo);
+          carregarCatalogo();
+        }
+      }, 1500);
+    }
+
+    document.getElementById('confirmar').addEventListener('click', async () => {
+      const itens = lerItens();
+      const email = document.getElementById('email').value;
+      if (itens.length === 0 || !email) {
+        alert('Escolha ao menos um produto e informe o e-mail');
+        return;
+      }
+
+      const corpo = {
+        email,
+        itens,
+        endereco: {
+          cep: document.getElementById('cep').value,
+          logradouro: document.getElementById('logradouro').value,
+          bairro: document.getElementById('bairro').value,
+          cidade: document.getElementById('cidade').value,
+          uf: document.getElementById('uf').value
+        },
+        pagamento: {
+          nome: document.getElementById('nomeCartao').value,
+          numero: document.getElementById('numeroCartao').value,
+          valor: document.getElementById('valorPagamento').value
+        }
+      };
+
+      const resposta = await fetch('/api/compras', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(corpo)
+      });
+      const dados = await resposta.json();
+
+      const resultado = document.getElementById('resultado');
+      resultado.hidden = false;
+      if (!resposta.ok) {
+        resultado.textContent = dados.erro;
+        return;
+      }
+      resultado.textContent = `Compra ${dados.compraId} - Status: ${dados.status}`;
+      acompanharStatus(dados.compraId);
+    });
+
+    carregarCatalogo();
+  </script>
+</body>
+</html>
