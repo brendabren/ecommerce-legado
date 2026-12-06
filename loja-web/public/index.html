@@ -8,7 +8,8 @@
     body { font-family: Arial, sans-serif; max-width: 800px; margin: 30px auto; padding: 0 15px; }
     h2 { margin-top: 30px; border-bottom: 1px solid #ccc; padding-bottom: 5px; }
     table { width: 100%; border-collapse: collapse; }
-    th, td { text-align: left; padding: 8px; border-bottom: 1px solid #eee; }
+    th, td { text-align: left; padding: 8px; border-bottom: 1px solid #eee; vertical-align: middle; }
+    img.produto { width: 60px; height: 60px; object-fit: cover; }
     input { padding: 6px; margin: 4px 0; width: 100%; box-sizing: border-box; }
     input.qtd { width: 70px; }
     .linha { display: flex; gap: 10px; }
@@ -23,7 +24,7 @@
   <h2>1. Catálogo</h2>
   <table>
     <thead>
-      <tr><th>Produto</th><th>Preço</th><th>Estoque</th><th>Quantidade</th></tr>
+      <tr><th></th><th>Produto</th><th>Preço</th><th>Estoque</th><th>Quantidade</th></tr>
     </thead>
     <tbody id="catalogo"></tbody>
   </table>
@@ -35,7 +36,7 @@
   <div class="linha">
     <div>
       <label>CEP</label>
-      <input type="text" id="cep" placeholder="85900000">
+      <input type="text" id="cep" placeholder="01419-000">
     </div>
     <div>
       <button type="button" id="buscarCep">Buscar CEP</button>
@@ -68,7 +69,7 @@
       const itens = [];
       document.querySelectorAll('input.qtd').forEach(input => {
         const quantidade = Number(input.value);
-        if (quantidade > 0) itens.push({ id: Number(input.dataset.id), quantidade });
+        if (quantidade > 0) itens.push({ id: input.dataset.id, quantidade });
       });
       return itens;
     }
@@ -89,13 +90,15 @@
       produtos.forEach(p => {
         const tr = document.createElement('tr');
         tr.innerHTML = `
+          <td><img class="produto" src="${p.urlImagem}" alt="${p.nome}"></td>
           <td>${p.nome}</td>
           <td>R$ ${p.preco.toFixed(2)}</td>
-          <td>${p.estoque}</td>
-          <td><input class="qtd" type="number" min="0" max="${p.estoque}" value="0" data-id="${p.id}"></td>`;
+          <td>${p.quantidadeEmEstoque}</td>
+          <td><input class="qtd" type="number" min="0" max="${p.quantidadeEmEstoque}" value="0" data-id="${p.id}"></td>`;
         corpo.appendChild(tr);
       });
       document.querySelectorAll('input.qtd').forEach(i => i.addEventListener('input', atualizarTotal));
+      atualizarTotal();
     }
 
     document.getElementById('buscarCep').addEventListener('click', async () => {
@@ -106,10 +109,10 @@
         return;
       }
       const e = await resposta.json();
-      document.getElementById('logradouro').value = e.logradouro;
+      document.getElementById('logradouro').value = `${e.logradouro}, ${e.numero}`;
       document.getElementById('bairro').value = e.bairro;
       document.getElementById('cidade').value = e.cidade;
-      document.getElementById('uf').value = e.uf;
+      document.getElementById('uf').value = e.estado;
     });
 
     async function acompanharStatus(compraId) {

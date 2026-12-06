@@ -1,4 +1,474 @@
 [
-  { "cep": "85900000", "logradouro": "Rua Exemplo", "bairro": "Centro", "cidade": "Toledo", "uf": "PR" },
-  { "cep": "85851000", "logradouro": "Avenida Exemplo", "bairro": "Centro", "cidade": "Foz do Iguaçu", "uf": "PR" }
+  {
+    "logradouro": "Rua das Acácias",
+    "numero": 2615,
+    "bairro": "Batel",
+    "cidade": "Manaus",
+    "estado": "AM",
+    "cep": "69088-020"
+  },
+  {
+    "logradouro": "Rua das Acácias",
+    "numero": 8483,
+    "bairro": "Zona Norte",
+    "cidade": "Manaus",
+    "estado": "AM",
+    "cep": "69088-020"
+  },
+  {
+    "logradouro": "Rua das Flores",
+    "numero": 4490,
+    "bairro": "Jardim Primavera",
+    "cidade": "Manaus",
+    "estado": "AM",
+    "cep": "69010-380"
+  },
+  {
+    "logradouro": "Rua das Flores",
+    "numero": 7843,
+    "bairro": "Copacabana",
+    "cidade": "Manaus",
+    "estado": "AM",
+    "cep": "69010-380"
+  },
+  {
+    "logradouro": "Rua das Acácias",
+    "numero": 3516,
+    "bairro": "Copacabana",
+    "cidade": "Salvador",
+    "estado": "BA",
+    "cep": "40354-107"
+  },
+  {
+    "logradouro": "Rua das Acácias",
+    "numero": 6089,
+    "bairro": "Jardim Primavera",
+    "cidade": "Salvador",
+    "estado": "BA",
+    "cep": "40354-107"
+  },
+  {
+    "logradouro": "Rua das Acácias",
+    "numero": 7470,
+    "bairro": "Icaraí",
+    "cidade": "Salvador",
+    "estado": "BA",
+    "cep": "40354-107"
+  },
+  {
+    "logradouro": "Rua das Acácias",
+    "numero": 9088,
+    "bairro": "Zona Norte",
+    "cidade": "Salvador",
+    "estado": "BA",
+    "cep": "40354-107"
+  },
+  {
+    "logradouro": "Rua das Laranjeiras",
+    "numero": 1315,
+    "bairro": "Centro",
+    "cidade": "Salvador",
+    "estado": "BA",
+    "cep": "40026-230"
+  },
+  {
+    "logradouro": "Rua do Sol",
+    "numero": 3796,
+    "bairro": "Batel",
+    "cidade": "Salvador",
+    "estado": "BA",
+    "cep": "40800-390"
+  },
+  {
+    "logradouro": "Rua XV de Novembro",
+    "numero": 3662,
+    "bairro": "Vila Mariana",
+    "cidade": "Fortaleza",
+    "estado": "CE",
+    "cep": "60421-040"
+  },
+  {
+    "logradouro": "Rua das Flores",
+    "numero": 620,
+    "bairro": "Vila Mariana",
+    "cidade": "Fortaleza",
+    "estado": "CE",
+    "cep": "60864-510"
+  },
+  {
+    "logradouro": "Rua das Flores",
+    "numero": 4525,
+    "bairro": "Savassi",
+    "cidade": "Fortaleza",
+    "estado": "CE",
+    "cep": "60864-510"
+  },
+  {
+    "logradouro": "Rua das Flores",
+    "numero": 7955,
+    "bairro": "Icaraí",
+    "cidade": "Fortaleza",
+    "estado": "CE",
+    "cep": "60864-510"
+  },
+  {
+    "logradouro": "Rua das Acácias",
+    "numero": 5674,
+    "bairro": "Savassi",
+    "cidade": "Belo Horizonte",
+    "estado": "MG",
+    "cep": "30290-170"
+  },
+  {
+    "logradouro": "Rua das Acácias",
+    "numero": 6856,
+    "bairro": "Batel",
+    "cidade": "Belo Horizonte",
+    "estado": "MG",
+    "cep": "30290-170"
+  },
+  {
+    "logradouro": "Rua das Laranjeiras",
+    "numero": 9880,
+    "bairro": "Boa Viagem",
+    "cidade": "Belo Horizonte",
+    "estado": "MG",
+    "cep": "30692-670"
+  },
+  {
+    "logradouro": "Rua do Sol",
+    "numero": 3587,
+    "bairro": "Icaraí",
+    "cidade": "Recife",
+    "estado": "PE",
+    "cep": "50010-470"
+  },
+  {
+    "logradouro": "Travessa das Palmeiras",
+    "numero": 2279,
+    "bairro": "Zona Norte",
+    "cidade": "Recife",
+    "estado": "PE",
+    "cep": "50740-675"
+  },
+  {
+    "logradouro": "Travessa das Palmeiras",
+    "numero": 7579,
+    "bairro": "Copacabana",
+    "cidade": "Recife",
+    "estado": "PE",
+    "cep": "50740-675"
+  },
+  {
+    "logradouro": "Rua das Acácias",
+    "numero": 4648,
+    "bairro": "Icaraí",
+    "cidade": "Curitiba",
+    "estado": "PR",
+    "cep": "82700-320"
+  },
+  {
+    "logradouro": "Rua das Acácias",
+    "numero": 4878,
+    "bairro": "Savassi",
+    "cidade": "Curitiba",
+    "estado": "PR",
+    "cep": "82700-320"
+  },
+  {
+    "logradouro": "Rua do Sol",
+    "numero": 4186,
+    "bairro": "Copacabana",
+    "cidade": "Curitiba",
+    "estado": "PR",
+    "cep": "81910-350"
+  },
+  {
+    "logradouro": "Avenida Atlântica",
+    "numero": 6670,
+    "bairro": "Jardim Primavera",
+    "cidade": "Rio de Janeiro",
+    "estado": "RJ",
+    "cep": "22010-000"
+  },
+  {
+    "logradouro": "Avenida Atlântica",
+    "numero": 6889,
+    "bairro": "Centro",
+    "cidade": "Rio de Janeiro",
+    "estado": "RJ",
+    "cep": "22010-000"
+  },
+  {
+    "logradouro": "Avenida Brasil",
+    "numero": 2184,
+    "bairro": "Moema",
+    "cidade": "Rio de Janeiro",
+    "estado": "RJ",
+    "cep": "20930-040"
+  },
+  {
+    "logradouro": "Rua XV de Novembro",
+    "numero": 7116,
+    "bairro": "Icaraí",
+    "cidade": "Rio de Janeiro",
+    "estado": "RJ",
+    "cep": "20010-010"
+  },
+  {
+    "logradouro": "Rua das Flores",
+    "numero": 4346,
+    "bairro": "Savassi",
+    "cidade": "Rio de Janeiro",
+    "estado": "RJ",
+    "cep": "22753-380"
+  },
+  {
+    "logradouro": "Rua das Laranjeiras",
+    "numero": 3166,
+    "bairro": "Batel",
+    "cidade": "Rio de Janeiro",
+    "estado": "RJ",
+    "cep": "22240-000"
+  },
+  {
+    "logradouro": "Rua das Laranjeiras",
+    "numero": 9660,
+    "bairro": "Vila Mariana",
+    "cidade": "Rio de Janeiro",
+    "estado": "RJ",
+    "cep": "22240-000"
+  },
+  {
+    "logradouro": "Rua do Sol",
+    "numero": 3893,
+    "bairro": "Centro",
+    "cidade": "Rio de Janeiro",
+    "estado": "RJ",
+    "cep": "23545-230"
+  },
+  {
+    "logradouro": "Travessa das Palmeiras",
+    "numero": 1753,
+    "bairro": "Jardim Primavera",
+    "cidade": "Rio de Janeiro",
+    "estado": "RJ",
+    "cep": "22270-030"
+  },
+  {
+    "logradouro": "Avenida Brasil",
+    "numero": 2369,
+    "bairro": "Centro",
+    "cidade": "Porto Alegre",
+    "estado": "RS",
+    "cep": "90230-060"
+  },
+  {
+    "logradouro": "Avenida Brasil",
+    "numero": 2677,
+    "bairro": "Boa Viagem",
+    "cidade": "Porto Alegre",
+    "estado": "RS",
+    "cep": "90230-060"
+  },
+  {
+    "logradouro": "Avenida Brasil",
+    "numero": 5247,
+    "bairro": "Copacabana",
+    "cidade": "Porto Alegre",
+    "estado": "RS",
+    "cep": "90230-060"
+  },
+  {
+    "logradouro": "Avenida Brasil",
+    "numero": 6582,
+    "bairro": "Vila Mariana",
+    "cidade": "Porto Alegre",
+    "estado": "RS",
+    "cep": "90230-060"
+  },
+  {
+    "logradouro": "Avenida Brasil",
+    "numero": 8516,
+    "bairro": "Centro",
+    "cidade": "Porto Alegre",
+    "estado": "RS",
+    "cep": "90230-060"
+  },
+  {
+    "logradouro": "Rua XV de Novembro",
+    "numero": 2932,
+    "bairro": "Savassi",
+    "cidade": "Porto Alegre",
+    "estado": "RS",
+    "cep": "90020-001"
+  },
+  {
+    "logradouro": "Rua XV de Novembro",
+    "numero": 7895,
+    "bairro": "Copacabana",
+    "cidade": "Porto Alegre",
+    "estado": "RS",
+    "cep": "90020-001"
+  },
+  {
+    "logradouro": "Rua das Acácias",
+    "numero": 517,
+    "bairro": "Icaraí",
+    "cidade": "Porto Alegre",
+    "estado": "RS",
+    "cep": "91330-020"
+  },
+  {
+    "logradouro": "Rua das Flores",
+    "numero": 6157,
+    "bairro": "Boa Viagem",
+    "cidade": "Porto Alegre",
+    "estado": "RS",
+    "cep": "91740-410"
+  },
+  {
+    "logradouro": "Rua das Flores",
+    "numero": 6708,
+    "bairro": "Centro",
+    "cidade": "Porto Alegre",
+    "estado": "RS",
+    "cep": "91740-410"
+  },
+  {
+    "logradouro": "Rua das Laranjeiras",
+    "numero": 3701,
+    "bairro": "Centro",
+    "cidade": "Porto Alegre",
+    "estado": "RS",
+    "cep": "91520-380"
+  },
+  {
+    "logradouro": "Rua do Sol",
+    "numero": 243,
+    "bairro": "Savassi",
+    "cidade": "Porto Alegre",
+    "estado": "RS",
+    "cep": "90820-290"
+  },
+  {
+    "logradouro": "Rua XV de Novembro",
+    "numero": 2249,
+    "bairro": "Copacabana",
+    "cidade": "Florianópolis",
+    "estado": "SC",
+    "cep": "88075-220"
+  },
+  {
+    "logradouro": "Rua XV de Novembro",
+    "numero": 7327,
+    "bairro": "Zona Norte",
+    "cidade": "Florianópolis",
+    "estado": "SC",
+    "cep": "88075-220"
+  },
+  {
+    "logradouro": "Rua XV de Novembro",
+    "numero": 9562,
+    "bairro": "Savassi",
+    "cidade": "Florianópolis",
+    "estado": "SC",
+    "cep": "88075-220"
+  },
+  {
+    "logradouro": "Rua das Flores",
+    "numero": 3018,
+    "bairro": "Jardim Primavera",
+    "cidade": "Florianópolis",
+    "estado": "SC",
+    "cep": "88095-410"
+  },
+  {
+    "logradouro": "Rua das Flores",
+    "numero": 4786,
+    "bairro": "Icaraí",
+    "cidade": "Florianópolis",
+    "estado": "SC",
+    "cep": "88095-410"
+  },
+  {
+    "logradouro": "Rua das Laranjeiras",
+    "numero": 2162,
+    "bairro": "Centro",
+    "cidade": "Florianópolis",
+    "estado": "SC",
+    "cep": "88037-360"
+  },
+  {
+    "logradouro": "Rua das Laranjeiras",
+    "numero": 2236,
+    "bairro": "Copacabana",
+    "cidade": "Florianópolis",
+    "estado": "SC",
+    "cep": "88037-360"
+  },
+  {
+    "logradouro": "Rua do Sol",
+    "numero": 3584,
+    "bairro": "Savassi",
+    "cidade": "Florianópolis",
+    "estado": "SC",
+    "cep": "88061-310"
+  },
+  {
+    "logradouro": "Alameda Santos",
+    "numero": 4498,
+    "bairro": "Centro",
+    "cidade": "São Paulo",
+    "estado": "SP",
+    "cep": "01419-000"
+  },
+  {
+    "logradouro": "Alameda Santos",
+    "numero": 6071,
+    "bairro": "Vila Mariana",
+    "cidade": "São Paulo",
+    "estado": "SP",
+    "cep": "01419-000"
+  },
+  {
+    "logradouro": "Avenida Atlântica",
+    "numero": 1475,
+    "bairro": "Icaraí",
+    "cidade": "São Paulo",
+    "estado": "SP",
+    "cep": "04768-000"
+  },
+  {
+    "logradouro": "Avenida Atlântica",
+    "numero": 7107,
+    "bairro": "Jardim Primavera",
+    "cidade": "São Paulo",
+    "estado": "SP",
+    "cep": "04768-000"
+  },
+  {
+    "logradouro": "Rua XV de Novembro",
+    "numero": 7138,
+    "bairro": "Moema",
+    "cidade": "São Paulo",
+    "estado": "SP",
+    "cep": "01013-001"
+  },
+  {
+    "logradouro": "Rua das Acácias",
+    "numero": 1792,
+    "bairro": "Copacabana",
+    "cidade": "São Paulo",
+    "estado": "SP",
+    "cep": "05671-020"
+  },
+  {
+    "logradouro": "Rua das Acácias",
+    "numero": 5350,
+    "bairro": "Boa Viagem",
+    "cidade": "São Paulo",
+    "estado": "SP",
+    "cep": "05671-020"
+  }
 ]
